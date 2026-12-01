@@ -5,7 +5,12 @@ header('Content-Type: application/json; charset=utf-8');
 // Desactivar buffering de sortida perquè les dades arribin al client a poc a poc
 while (ob_get_level() > 0) ob_end_flush();
 
-$pdo = new PDO('mysql:host=localhost;dbname=world;charset=utf8mb4', 'admin', 'admin123', [
+$env = parse_ini_file('../.db.env');
+$hostname = $env['HOST'];
+$dbname = $env['DBNAME'];
+$username = $env['USER'];
+$pw = $env['PASS'];
+$pdo = new PDO("mysql:host=$hostname;dbname=$dbname;charset=utf8mb4", $username, $pw, [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES   => false,

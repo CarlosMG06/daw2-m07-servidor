@@ -16,7 +16,12 @@ $perPage = min(100, max(1, (int)($_GET['per_page'] ?? 20))); // límit dur de 10
 $offset  = ($page - 1) * $perPage;
 
 try {
-    $pdo = new PDO('mysql:host=localhost;dbname=world;charset=utf8mb4', 'admin', 'admin123', [
+    $env = parse_ini_file('../.db.env');
+    $hostname = $env['HOST'];
+    $dbname = $env['DBNAME'];
+    $username = $env['USER'];
+    $pw = $env['PASS'];
+    $pdo = new PDO("mysql:host=$hostname;dbname=$dbname;charset=utf8mb4", $username, $pw, [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
