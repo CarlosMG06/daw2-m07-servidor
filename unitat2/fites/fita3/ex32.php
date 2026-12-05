@@ -12,8 +12,12 @@
 		if (!empty($_POST)) {
 			$filtre = $_POST['filtre'];
 		}
-		$consulta = "SELECT DISTINCT Language, IsOfficial FROM countrylanguage WHERE Language like '%$filtre%' ORDER BY Language";
-		require_once "../bbdd_utils.php";
+		$consulta = 
+		"SELECT DISTINCT Language, IsOfficial 
+		 FROM countrylanguage 
+		 WHERE Language LIKE '%$filtre%' 
+		 ORDER BY Language";
+		require_once "../../db_utils.php";
 		$resultat = consultarMySQL($consulta);
 	?> 
 	<table>

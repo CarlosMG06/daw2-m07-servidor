@@ -19,25 +19,31 @@
 		<input type="submit" value="Enviar">
 	</form>
 	<?php
-		require_once "../bbdd_utils.php";
+		require_once "../../db_utils.php";
 
 		if (!empty($_POST['pais'])) {
 		    $pais = $_POST['pais'];
 		}
-		$consulta = "SELECT ci.Name CityName, co.Name CountryName from city ci JOIN country co ON ci.CountryCode = co.Code WHERE co.Name like '%$pais%'";
-		$resultat = consultarPDO($consulta);
+		$pdo = crearPDO();
+		$stmt = $pdo->prepare(
+			'SELECT ci.Name CityName, co.Name CountryName
+			 FROM city ci JOIN country co ON ci.CountryCode = co.Code 
+			 WHERE co.Name LIKE :pais'
+		);
+		$stmt->bindValue(':pais', "%$pais%");
+		$stmt->execute();
 	?> 
 	<table>
 	<thead><td colspan="4">Llistat de ciutats</td></thead>
 	<?php
-        $registre = $resultat->fetch();
+        $registre = $stmt->fetch();
 		while( $registre )
 		{
 			echo "\t<tr>\n";
 			echo "\t\t<td>".$registre['CityName']."</td>\n";
 			echo "\t\t<td>".$registre['CountryName']."</td>\n";
 			echo "\t</tr>\n";
-            $registre = $resultat->fetch();
+            $registre = $stmt->fetch();
 		}
 	?>
 	</table>

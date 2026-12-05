@@ -12,18 +12,19 @@
 	</form>
 	<h3>Resultat</h3>
 	<?php
-		require_once "../bbdd_utils.php";
-
 		if (empty($_POST)) {
 			echo "<p>Cap login fet encara.</p>";
 			die();
 		}
 		
-		$user = $_POST['user'];
-		$pw = $_POST['password'];
+		require_once '../db_utils.php';
+		$pdo = crearPDO('DBNAME_ENC');
 
-		$consulta = "SELECT * from users WHERE user = '$user' AND password = sha2('$pw', 512)";
-		$resultat = consultarPDO($consulta, [$pw]);
+		$user = $_POST['user'];
+		$password = $_POST['password'];
+
+		$consulta = "SELECT * from users WHERE user = '$user' AND password = sha2('$password', 512)";
+
 		$registre = $resultat->fetch();
 		if ($registre == false) {
 			echo "<p>Login incorrecte.</p>";

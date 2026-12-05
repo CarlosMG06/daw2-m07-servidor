@@ -6,7 +6,7 @@
 	<h1>Exercici 4.2: Filtrar països per continent (selecció múltiple)</h1>
 	<form method="post">
 		<?php
-			require_once "../bbdd_utils.php";
+			require_once "../../db_utils.php";
 
 			$consulta = "SELECT DISTINCT Continent FROM country";
 			$resultat = consultarMySQL($consulta);

@@ -8,7 +8,7 @@
 		<select name="continent" id="continent">
             <option value="">--- Tria ---</option>
             <?php
-                require_once "../bbdd_utils.php";
+                require_once "../../db_utils.php";
 
                 $consulta = "SELECT DISTINCT Continent FROM country";
 		        $resultat = consultarMySQL($consulta);

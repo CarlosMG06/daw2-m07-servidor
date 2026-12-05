@@ -24,13 +24,19 @@
 		if (!empty($_POST['pais'])) {
 		    $pais = $_POST['pais'];
 		}
-		$consulta = "SELECT co.Name CountryName, lang.Language, lang.IsOfficial, lang.Percentage from country co JOIN countrylanguage lang ON co.Code = lang.CountryCode WHERE co.Name like '%$pais%'";
-		$resultat = consultarPDO($consulta);
+		$pdo = crearPDO();
+		$stmt = $pdo->prepare(
+			'SELECT co.Name CountryName, lang.Language, lang.IsOfficial, lang.Percentage 
+			 FROM country co JOIN countrylanguage lang ON co.Code = lang.CountryCode 
+			 WHERE co.Name LIKE :pais'
+		);
+		$stmt->bindValue(':pais', "%$pais%");
+		$stmt->execute();
 	?> 
 	<table>
 	<thead><td colspan="4">Llistat de llengües</td></thead>
 	<?php
-        $registre = $resultat->fetch();
+        $registre = $stmt->fetch();
 		while( $registre )
 		{
 			echo "\t<tr>\n";
@@ -39,7 +45,7 @@
 			echo "\t\t<td>".$registre['IsOfficial']."</td>\n";
 			echo "\t\t<td>".$registre['Percentage']."</td>\n";
 			echo "\t</tr>\n";
-            $registre = $resultat->fetch();
+            $registre = $stmt->fetch();
 		}
 	?>
 	</table>

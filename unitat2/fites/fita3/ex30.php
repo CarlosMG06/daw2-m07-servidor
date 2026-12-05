@@ -23,7 +23,7 @@
 		$filtre = $_POST['filtre'];
 		}
 		$consulta = "SELECT * FROM city where name like '%$filtre%' ";
-		require_once "../bbdd_utils.php";
+		require_once "../../db_utils.php";
 		$resultat = consultarMySQL($consulta);
 	?> 
 	<table>

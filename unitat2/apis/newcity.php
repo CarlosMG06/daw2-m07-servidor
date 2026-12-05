@@ -13,17 +13,9 @@ $district     = $_POST['district'] ?? "";
 $population   = $_POST['population'] ?? 0;
 
 try {
-    $env = parse_ini_file('../.db.env');
-    $hostname = $env['HOST'];
-    $dbname = $env['DBNAME'];
-    $username = $env['USER'];
-    $pw = $env['PASS'];
-    $pdo = new PDO("mysql:host=$hostname;dbname=$dbname;charset=utf8mb4", $username, $pw, [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
-    ]);
-
+    require_once '../db_utils.php';
+    $pdo = crearPDO();
+    
     $stmt = $pdo->prepare(
         'INSERT INTO city 
         (Name, CountryCode, District, Population) 
