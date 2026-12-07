@@ -18,10 +18,19 @@ function consultarMySQL($consulta) {
 function crearPDO($db = 'DBNAME') {
     $env = parse_ini_file('.db.env');
     $hostname = $env['HOST'];
-    $dbname = $env[$db];
+    
+    // paràmetre null permet no escollir BD
+    if (!$db) {
+        $arg1 = "mysql:host=$hostname";
+    } else {
+        $dbname = $env[$db];
+        $arg1 = "mysql:host=$hostname;dbname=$dbname";
+    }
+
     $username = $env['USER'];
     $pw = $env['PASS'];
-    $pdo = new PDO ("mysql:host=$hostname;dbname=$dbname","$username","$pw", [
+
+    $pdo = new PDO ($arg1, $username, $pw, [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,

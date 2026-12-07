@@ -19,7 +19,7 @@
 		<input type="submit" value="Enviar">
 	</form>
 	<?php
-		require_once "../bbdd_utils.php";
+		require_once "../../db_utils.php";
 
 		if (!empty($_POST['pais'])) {
 		    $pais = $_POST['pais'];

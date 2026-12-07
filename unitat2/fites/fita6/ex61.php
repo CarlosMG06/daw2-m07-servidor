@@ -60,11 +60,10 @@
 
 			$registre = $stmt->fetch();
 
-			echo "<p>Llengua registrada</p>";
+			echo "<p>Llengua $language registrada</p>";
 		} else {
-
+			echo "<p>Cap llengua registrada encara</p>";
 		}
-		
 	?>
 </body>
 </html>
